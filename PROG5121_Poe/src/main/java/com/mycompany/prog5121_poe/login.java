@@ -73,13 +73,3 @@ public class login {
     
     
 
-/*
-    boolean loginUser() {
-
-    }
-
-    String returnLoginStatus() {
-
-    }
-    
- */
