@@ -9,10 +9,17 @@ package com.mycompany.prog5121_poe;
  * @author Shyam
  */
 public class login {
+    String user, password, cellPhone;
 
-    boolean checkUserName(String user) {
+    public login(String user, String password, String cellPhone) {
+        this.user = user;
+        this.password = password;
+        this.cellPhone = cellPhone;
+    }
+    
+    boolean checkUserName() {
         boolean valid = false;
-
+  
         if ((user.contains("_")) & (user.length() <= 5)) {
             valid = true;
         } else {
@@ -22,7 +29,7 @@ public class login {
         return valid;
     }
 
-    boolean checkPasswordComplexity(String password) {
+    boolean checkPasswordComplexity() {
 
         if (password == null || password.length() <= 8) {
             return false;
@@ -47,39 +54,44 @@ public class login {
         return hasUpper && hasDigit && hasSpecial;
     }
 
-    boolean checkCellPhoneNumber(String cellNo) {
-        if ((cellNo == null) || (cellNo.length() != 12)) {
-            return false;
+    boolean checkCellPhoneNumber() {
+        boolean valid = false; 
+        if ((cellPhone == null) || (cellPhone.length() != 12)) {
+            valid = false;
         }
-        boolean valid = false;
-        if ((cellNo.trim().contains("+27"))) {
-            valid = true;
+        else if ((cellPhone.trim().contains("+27"))) {
+            valid =  true;
+        }
+      return valid ;
+    }
+
+    String registerUser() {
+        String regMessage;
+        if (!checkPasswordComplexity() || !checkUserName()) {
+            return "Incorrect username or password; please re-enter your details and try again.";
+        } else {
+            return "Successful register";
         }
 
-        return valid;
-    }
-    String registerUser(String name, String pass) {
-        String regMessage ;
-        if (!checkPasswordComplexity(pass) || !checkUserName(name)){
-            regMessage = "Incorrect username or password; please re-enter your details and try again.";  
-        }else{
-            regMessage = "Successful login";
-        }
         
-    return regMessage ;
     }
+    
+   boolean loginUser(String userName, String pass) {
+       if ((user == userName) && (pass == password)) {
+           return true;
+           
+       } else { return false ; }
+   }
+   
+   String returnLoginStatus(String userName, String passwordd){
+       if (loginUser(userName, passwordd)) {
+           
+           return ("Successful Login");
+           
+       }else { return ("Incorrect login info"); }
+   }
+    
+    
 }
 
-    
-    
 
-/*
-    boolean loginUser() {
-
-    }
-
-    String returnLoginStatus() {
-
-    }
-    
- */
